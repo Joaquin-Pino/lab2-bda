@@ -1,0 +1,975 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "recinto",
+    "nombre": "Parque O'Higgins"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.663604,
+       -33.458922
+      ],
+      [
+       -70.663452,
+       -33.45875
+      ],
+      [
+       -70.663446,
+       -33.4587
+      ],
+      [
+       -70.663402,
+       -33.458655
+      ],
+      [
+       -70.660806,
+       -33.458488
+      ],
+      [
+       -70.660623,
+       -33.458583
+      ],
+      [
+       -70.66035,
+       -33.458645
+      ],
+      [
+       -70.660316,
+       -33.458687
+      ],
+      [
+       -70.660275,
+       -33.458692
+      ],
+      [
+       -70.660223,
+       -33.458639
+      ],
+      [
+       -70.660058,
+       -33.458595
+      ],
+      [
+       -70.659807,
+       -33.45842
+      ],
+      [
+       -70.657847,
+       -33.458284
+      ],
+      [
+       -70.657771,
+       -33.458346
+      ],
+      [
+       -70.657827,
+       -33.460006
+      ],
+      [
+       -70.657945,
+       -33.460092
+      ],
+      [
+       -70.658037,
+       -33.460241
+      ],
+      [
+       -70.658254,
+       -33.460312
+      ],
+      [
+       -70.658477,
+       -33.460502
+      ],
+      [
+       -70.65852,
+       -33.460616
+      ],
+      [
+       -70.658509,
+       -33.460716
+      ],
+      [
+       -70.658473,
+       -33.460782
+      ],
+      [
+       -70.658305,
+       -33.460911
+      ],
+      [
+       -70.658129,
+       -33.46093
+      ],
+      [
+       -70.657957,
+       -33.460851
+      ],
+      [
+       -70.657423,
+       -33.460924
+      ],
+      [
+       -70.657399,
+       -33.461045
+      ],
+      [
+       -70.657346,
+       -33.461951
+      ],
+      [
+       -70.657108,
+       -33.464388
+      ],
+      [
+       -70.657011,
+       -33.464387
+      ],
+      [
+       -70.656956,
+       -33.465104
+      ],
+      [
+       -70.656981,
+       -33.465166
+      ],
+      [
+       -70.657029,
+       -33.465206
+      ],
+      [
+       -70.657129,
+       -33.465223
+      ],
+      [
+       -70.657179,
+       -33.465189
+      ],
+      [
+       -70.657251,
+       -33.465232
+      ],
+      [
+       -70.657161,
+       -33.465341
+      ],
+      [
+       -70.656979,
+       -33.465449
+      ],
+      [
+       -70.656896,
+       -33.465576
+      ],
+      [
+       -70.656877,
+       -33.466313
+      ],
+      [
+       -70.656935,
+       -33.466412
+      ],
+      [
+       -70.65817,
+       -33.466429
+      ],
+      [
+       -70.658254,
+       -33.466496
+      ],
+      [
+       -70.65821,
+       -33.467805
+      ],
+      [
+       -70.656858,
+       -33.46776
+      ],
+      [
+       -70.656863,
+       -33.467883
+      ],
+      [
+       -70.656935,
+       -33.468057
+      ],
+      [
+       -70.657225,
+       -33.468464
+      ],
+      [
+       -70.657277,
+       -33.468592
+      ],
+      [
+       -70.65731,
+       -33.469896
+      ],
+      [
+       -70.657401,
+       -33.469966
+      ],
+      [
+       -70.659212,
+       -33.470063
+      ],
+      [
+       -70.659396,
+       -33.469809
+      ],
+      [
+       -70.659962,
+       -33.469833
+      ],
+      [
+       -70.660114,
+       -33.470108
+      ],
+      [
+       -70.663052,
+       -33.470274
+      ],
+      [
+       -70.663251,
+       -33.470105
+      ],
+      [
+       -70.663411,
+       -33.46704
+      ],
+      [
+       -70.663506,
+       -33.464241
+      ],
+      [
+       -70.663735,
+       -33.458926
+      ],
+      [
+       -70.663604,
+       -33.458922
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "escenario",
+    "nombre": "Escenario Alternativo",
+    "capacidad": 5000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.662448,
+       -33.469375
+      ],
+      [
+       -70.66191,
+       -33.469382
+      ],
+      [
+       -70.661906,
+       -33.469156
+      ],
+      [
+       -70.662443,
+       -33.469149
+      ],
+      [
+       -70.662448,
+       -33.469375
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "escenario",
+    "nombre": "Escenario Oriente",
+    "capacidad": 3000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.658712,
+       -33.468162
+      ],
+      [
+       -70.658443,
+       -33.468166
+      ],
+      [
+       -70.658434,
+       -33.46767
+      ],
+      [
+       -70.658703,
+       -33.467666
+      ],
+      [
+       -70.658712,
+       -33.468162
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "escenario",
+    "nombre": "Escenario Principal",
+    "capacidad": 12000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.660918,
+       -33.459701
+      ],
+      [
+       -70.660273,
+       -33.459709
+      ],
+      [
+       -70.660269,
+       -33.459484
+      ],
+      [
+       -70.660914,
+       -33.459475
+      ],
+      [
+       -70.660918,
+       -33.459701
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "punto",
+    "nombre": "Comida Elipse Oriente",
+    "tipo": "COMIDA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.659004,
+     -33.462567
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "punto",
+    "nombre": "Comida Elipse Poniente",
+    "tipo": "COMIDA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.660426,
+     -33.46381
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "punto",
+    "nombre": "Comida Oriente",
+    "tipo": "COMIDA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.659391,
+     -33.467071
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "punto",
+    "nombre": "Comida Sur Oriente",
+    "tipo": "COMIDA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.660914,
+     -33.467952
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "punto",
+    "nombre": "Comida Sur Poniente",
+    "tipo": "COMIDA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.663066,
+     -33.467923
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "punto",
+    "nombre": "Comida VIP Elipse",
+    "tipo": "COMIDA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.66025,
+     -33.460206
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "punto",
+    "nombre": "Primeros Auxilios Elipse",
+    "tipo": "PRIMEROS_AUXILIOS"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.658987,
+     -33.461665
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "punto",
+    "nombre": "Primeros Auxilios Oriente",
+    "tipo": "PRIMEROS_AUXILIOS"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.659423,
+     -33.468739
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "punto",
+    "nombre": "Primeros Auxilios Sur",
+    "tipo": "PRIMEROS_AUXILIOS"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.663085,
+     -33.468915
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "punto",
+    "nombre": "Salida Norte",
+    "tipo": "SALIDA_EMERGENCIA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.660585,
+     -33.45861
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "punto",
+    "nombre": "Salida Oriente",
+    "tipo": "SALIDA_EMERGENCIA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.657417,
+     -33.461106
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "punto",
+    "nombre": "Salida Poniente",
+    "tipo": "SALIDA_EMERGENCIA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.663453,
+     -33.465165
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "punto",
+    "nombre": "Salida Sur",
+    "tipo": "SALIDA_EMERGENCIA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.663044,
+     -33.470255
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "punto",
+    "nombre": "Salida Suroriente",
+    "tipo": "SALIDA_EMERGENCIA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.660579,
+     -33.470116
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "via",
+    "nombre": "Vía Elipse Norte",
+    "ancho_m": 6
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -70.6604,
+      -33.460745
+     ],
+     [
+      -70.661092,
+      -33.460375
+     ],
+     [
+      -70.661119,
+      -33.458931
+     ],
+     [
+      -70.660585,
+      -33.45861
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "via",
+    "nombre": "Vía Elipse Oriente",
+    "ancho_m": 6
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -70.6589,
+      -33.461053
+     ],
+     [
+      -70.657417,
+      -33.461106
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "via",
+    "nombre": "Vía Elipse Poniente",
+    "ancho_m": 6
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -70.660536,
+      -33.465072
+     ],
+     [
+      -70.662043,
+      -33.465096
+     ],
+     [
+      -70.663453,
+      -33.465165
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "via",
+    "nombre": "Vía Oriente",
+    "ancho_m": 6
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -70.659208,
+      -33.468787
+     ],
+     [
+      -70.660192,
+      -33.469585
+     ],
+     [
+      -70.660579,
+      -33.470116
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "via",
+    "nombre": "Vía Sur",
+    "ancho_m": 6
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -70.662965,
+      -33.468286
+     ],
+     [
+      -70.662935,
+      -33.469548
+     ],
+     [
+      -70.663044,
+      -33.470255
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "zona",
+    "nombre": "Backstage Principal",
+    "tipo": "BACKSTAGE",
+    "capacidad": 300
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.660967,
+       -33.459429
+      ],
+      [
+       -70.660214,
+       -33.459439
+      ],
+      [
+       -70.660206,
+       -33.459034
+      ],
+      [
+       -70.660959,
+       -33.459024
+      ],
+      [
+       -70.660967,
+       -33.459429
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "zona",
+    "nombre": "Backstage Sur",
+    "tipo": "BACKSTAGE",
+    "capacidad": 200
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.662542,
+       -33.469779
+      ],
+      [
+       -70.661832,
+       -33.469789
+      ],
+      [
+       -70.661825,
+       -33.469428
+      ],
+      [
+       -70.662535,
+       -33.469419
+      ],
+      [
+       -70.662542,
+       -33.469779
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "zona",
+    "nombre": "General Elipse",
+    "tipo": "GENERAL",
+    "capacidad": 20000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.660533,
+       -33.464891
+      ],
+      [
+       -70.658973,
+       -33.464912
+      ],
+      [
+       -70.658898,
+       -33.460945
+      ],
+      [
+       -70.660178,
+       -33.460387
+      ],
+      [
+       -70.660447,
+       -33.460383
+      ],
+      [
+       -70.660533,
+       -33.464891
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "zona",
+    "nombre": "General Oriente",
+    "tipo": "GENERAL",
+    "capacidad": 3000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.659533,
+       -33.468873
+      ],
+      [
+       -70.65878,
+       -33.468883
+      ],
+      [
+       -70.658742,
+       -33.466899
+      ],
+      [
+       -70.659495,
+       -33.466889
+      ],
+      [
+       -70.659533,
+       -33.468873
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "zona",
+    "nombre": "General Sur",
+    "tipo": "GENERAL",
+    "capacidad": 9000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.663196,
+       -33.469094
+      ],
+      [
+       -70.662765,
+       -33.4691
+      ],
+      [
+       -70.662758,
+       -33.468739
+      ],
+      [
+       -70.661575,
+       -33.468755
+      ],
+      [
+       -70.661582,
+       -33.469116
+      ],
+      [
+       -70.660829,
+       -33.469126
+      ],
+      [
+       -70.660796,
+       -33.467413
+      ],
+      [
+       -70.663163,
+       -33.467381
+      ],
+      [
+       -70.663196,
+       -33.469094
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "zona",
+    "nombre": "VIP Elipse",
+    "tipo": "VIP",
+    "capacidad": 2500
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.661038,
+       -33.46033
+      ],
+      [
+       -70.660177,
+       -33.460342
+      ],
+      [
+       -70.660166,
+       -33.459756
+      ],
+      [
+       -70.661027,
+       -33.459744
+      ],
+      [
+       -70.661038,
+       -33.46033
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "capa": "zona",
+    "nombre": "VIP Sur",
+    "tipo": "VIP",
+    "capacidad": 1200
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.662765,
+       -33.4691
+      ],
+      [
+       -70.661582,
+       -33.469116
+      ],
+      [
+       -70.661575,
+       -33.468755
+      ],
+      [
+       -70.662758,
+       -33.468739
+      ],
+      [
+       -70.662765,
+       -33.4691
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
