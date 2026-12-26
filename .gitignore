@@ -58,5 +58,8 @@ codigo_fuente/back/target/
 
 
 !README.md
+!Presentacion/**/*.pdf
+!Presentacion/**/*.png
+!recinto_parque_ohiggins/*.png
 !codigo_fuente/front/public/**/*.png
 !codigo_fuente/front/src/**/*.png
