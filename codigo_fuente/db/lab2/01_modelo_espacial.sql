@@ -5,15 +5,20 @@ Se ejecuta DESPUÉS de festivales.sql (lab 1). SRID 4326 en todas las columnas, 
 
 CREATE EXTENSION IF NOT EXISTS postgis;
 
-ALTER TABLE recinto   ADD COLUMN perimetro geometry(Polygon,4326);
-ALTER TABLE escenario ADD COLUMN area      geometry(Polygon,4326);  -- NULL = escenario de un recinto sin plano
+-- Permite re-ejecutar el script (festivales.sql ya recrea recinto y escenario sin sus columnas espaciales)
+DROP TABLE IF EXISTS ingreso_zona, tipo_entrada_zona, via_evacuacion, punto_servicio, zona CASCADE;
+
+ALTER TABLE recinto   ADD COLUMN perimetro geometry(Polygon,4326)
+  CONSTRAINT ck_recinto_perimetro_valido CHECK (ST_IsValid(perimetro));
+ALTER TABLE escenario ADD COLUMN area geometry(Polygon,4326)  -- NULL = escenario de un recinto sin plano
+  CONSTRAINT ck_escenario_area_valida CHECK (ST_IsValid(area));
 
 CREATE TABLE zona (
   id_zona    BIGSERIAL PRIMARY KEY,
   id_recinto BIGINT NOT NULL REFERENCES recinto(id_recinto) ON DELETE CASCADE,
   nombre     VARCHAR(120) NOT NULL,
   tipo       VARCHAR(20)  NOT NULL CHECK (tipo IN ('GENERAL','VIP','BACKSTAGE')),
-  area       geometry(Polygon,4326) NOT NULL,
+  area       geometry(Polygon,4326) NOT NULL CONSTRAINT ck_zona_area_valida CHECK (ST_IsValid(area)),
   capacidad  INT NOT NULL CHECK (capacidad > 0),
   UNIQUE (id_recinto, nombre)
 );
