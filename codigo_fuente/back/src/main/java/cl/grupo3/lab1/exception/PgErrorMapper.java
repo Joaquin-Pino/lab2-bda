@@ -30,6 +30,10 @@ public class PgErrorMapper {
     private static final Map<String, String> MENSAJES_CONSTRAINT = Map.ofEntries(
             Map.entry("uq_usuario_email", "El email ya está registrado"),
             Map.entry("uq_escenario_nombre", "Ya existe un escenario con ese nombre en el recinto"),
+            Map.entry("zona_id_recinto_nombre_key", "Ya existe una zona con ese nombre en el recinto"),
+            Map.entry("ck_zona_area_valida", "El polígono de la zona no es válido"),
+            Map.entry("ck_escenario_area_valida", "El polígono del escenario no es válido"),
+            Map.entry("ck_recinto_perimetro_valido", "El perímetro del recinto no es válido"),
             Map.entry("uq_tipo_entrada_nombre", "Ya existe un tipo de entrada con ese nombre en el festival"),
             Map.entry("ck_aforo", "El aforo disponible no puede ser negativo ni mayor al total"),
             Map.entry("ck_festival_fechas", "La fecha de fin no puede ser anterior a la de inicio"),
