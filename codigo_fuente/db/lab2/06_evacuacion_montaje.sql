@@ -1,2 +1,75 @@
--- Persona 5: fn_evacuacion y trigger de validación de montaje
+/* Evacuación y validación de montaje.
+Se ejecuta DESPUÉS de 01_modelo_espacial.sql y 02_seed_parque_ohiggins.sql.
+
+Contiene:
+   - fn_evacuacion: salida más cercana a cada zona y alerta si queda demasiado lejos (default 150m).
+   - trg_validar_montaje: impide un escenario sobre otro escenario o sobre una vía de evacuación.
+   - trg_validar_via_montaje: impide trazar una vía sobre un escenario.
+
+Las columnas están en SRID 4326 (grados). Para trabajar en metros se usa ST_Transform(geom, 32719) o ::geography.
+*/
 \set ON_ERROR_STOP on
+
+-- ======================================================================
+-- 1. FUNCIÓN fn_evacuacion
+-- ======================================================================
+
+/* Devuelve una fila por cada zona del recinto, con:
+    - Identificador, nombre, tipo de la zona.
+    - Identificador y nombre de la salida.
+    - distancia_min_m: metros desde el borde de la zona más cercano a la salida (la persona mejor ubicada).
+    - distancia_max_m: metros desde el punto de la zona más lejano a la salida (la persona peor ubicada).
+    - alerta: TRUE si distancia_max_m supera p_max_m, o si el recinto no tiene salidas.
+    - linea: segmento entre la zona y su salida, para dibujarlo en el mapa.
+*/
+CREATE OR REPLACE FUNCTION fn_evacuacion(p_id_recinto BIGINT, p_max_m NUMERIC DEFAULT 150)
+RETURNS TABLE (
+    id_zona         BIGINT,
+    nombre_zona     VARCHAR,
+    tipo_zona       VARCHAR,
+    id_salida       BIGINT,
+    nombre_salida   VARCHAR,
+    distancia_min_m NUMERIC,
+    distancia_max_m NUMERIC,
+    alerta          BOOLEAN,
+    area            geometry,
+    linea           geometry
+)
+LANGUAGE sql
+STABLE -- función de solo lectura
+AS $$
+    SELECT z.id_zona,
+           z.nombre,
+           z.tipo,
+           s.id_punto,
+           s.nombre,
+           -- Distancia mínima y máxima
+           round(ST_Distance(zm.geom, s.geom)::numeric, 1),
+           round(ST_MaxDistance(zm.geom, s.geom)::numeric, 1),
+           -- Alerta: si el recinto no tiene salida, retorna NULL y se convierte a TRUE
+           COALESCE(ST_MaxDistance(zm.geom, s.geom) > p_max_m, TRUE),
+           z.area,
+           -- La línea se calcula en metros y transforma a 4326 para el GEOJson
+           ST_Transform(ST_ShortestLine(zm.geom, s.geom), 4326)
+    FROM zona z
+
+    -- Para cada zona, agrega como zm la misma forma en metros
+    CROSS JOIN LATERAL (
+        SELECT ST_Transform(z.area, 32719) AS geom
+    ) zm
+
+    -- Para cada zona, agrega la salida más cercana como s. LEFT JOIN para que no desaparezca la zona
+    -- si el recinto no tiene saldias
+    LEFT JOIN LATERAL (
+        SELECT p.id_punto, p.nombre, ST_Transform(p.ubicacion, 32719) AS geom
+        FROM punto_servicio p
+        WHERE p.id_recinto = z.id_recinto
+          AND p.tipo = 'SALIDA_EMERGENCIA'
+        -- <-> da la distancia entre ambos, de más cercana a más lejana, se deja la primera
+        ORDER BY ST_Transform(p.ubicacion, 32719) <-> zm.geom
+        LIMIT 1
+    ) s ON TRUE -- ON TRUE, ya que el filtro se hace en la subconsulta
+
+    WHERE z.id_recinto = p_id_recinto
+    ORDER BY z.nombre;
+$$;
