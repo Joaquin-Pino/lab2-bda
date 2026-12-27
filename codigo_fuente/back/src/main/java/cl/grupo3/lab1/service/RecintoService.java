@@ -6,6 +6,7 @@ import cl.grupo3.lab1.dto.RecintoRequest;
 import cl.grupo3.lab1.dto.RecintoResponse;
 import cl.grupo3.lab1.exception.NotFoundException;
 import cl.grupo3.lab1.model.Recinto;
+import cl.grupo3.lab1.repository.PlanoRepository;
 import cl.grupo3.lab1.repository.RecintoRepository;
 import org.springframework.stereotype.Service;
 
@@ -18,10 +19,13 @@ public class RecintoService {
     static final String MSG_NO_ENCONTRADO = "Recinto no encontrado";
 
     private final RecintoRepository recintoRepository;
+    private final PlanoRepository planoRepository;
     private final TransactionRunner transactionRunner;
 
-    public RecintoService(RecintoRepository recintoRepository, TransactionRunner transactionRunner) {
+    public RecintoService(RecintoRepository recintoRepository, PlanoRepository planoRepository,
+                          TransactionRunner transactionRunner) {
         this.recintoRepository = recintoRepository;
+        this.planoRepository = planoRepository;
         this.transactionRunner = transactionRunner;
     }
 
@@ -32,6 +36,12 @@ public class RecintoService {
     public RecintoResponse obtener(Long id) {
         return recintoRepository.findById(id).map(RecintoService::toResponse)
                 .orElseThrow(() -> new NotFoundException(MSG_NO_ENCONTRADO));
+    }
+
+    /** FeatureCollection GeoJSON con todas las capas del recinto (vacío si no tiene plano). */
+    public String obtenerPlano(Long id) {
+        obtener(id); 
+        return planoRepository.findPlano(id);
     }
 
     public RecintoResponse crear(RecintoRequest request) {
