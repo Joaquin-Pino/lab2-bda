@@ -132,3 +132,38 @@ CREATE TRIGGER trg_validar_montaje
 BEFORE INSERT OR UPDATE OF area, id_recinto ON escenario
 FOR EACH ROW
 EXECUTE FUNCTION fn_validar_montaje();
+
+-- ======================================================================
+-- 3. TRIGGER: validación de vías de evacuación
+-- ======================================================================
+
+/* Rechaza una vía cuya línea se superponga con el polígono de un escenario. Evita poder saltarse
+la regla del trigger anterior al trazar la vía encima después de crear un escenario.
+*/
+CREATE OR REPLACE FUNCTION fn_validar_via_montaje()
+RETURNS TRIGGER AS $$
+DECLARE
+    v_nombre VARCHAR;
+BEGIN
+    SELECT e.nombre
+    INTO v_nombre
+    FROM escenario e
+    WHERE e.id_recinto = NEW.id_recinto
+      AND ST_Intersects(ST_Buffer(NEW.trazado::geography, NEW.ancho_m / 2), e.area::geography)
+    ORDER BY e.nombre
+    LIMIT 1;
+
+    IF FOUND THEN
+        RAISE EXCEPTION 'La vía de evacuación pasa por el escenario "%"', v_nombre;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- ancho_m se incluye porque ensanchar una vía también puede hacerla chocar
+DROP TRIGGER IF EXISTS trg_validar_via_montaje ON via_evacuacion;
+CREATE TRIGGER trg_validar_via_montaje
+BEFORE INSERT OR UPDATE OF trazado, ancho_m, id_recinto ON via_evacuacion
+FOR EACH ROW
+EXECUTE FUNCTION fn_validar_via_montaje();
