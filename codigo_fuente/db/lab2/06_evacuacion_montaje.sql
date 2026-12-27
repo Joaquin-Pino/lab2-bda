@@ -73,3 +73,62 @@ AS $$
     WHERE z.id_recinto = p_id_recinto
     ORDER BY z.nombre;
 $$;
+
+-- ======================================================================
+-- 2. TRIGGER: validación de montaje de escenarios
+-- ======================================================================
+
+/* Rechaza un escenario cuyo polígono se superponga con otro escenario del mismo recinto
+o con el corredor de una vía de evacuación.
+*/
+CREATE OR REPLACE FUNCTION fn_validar_montaje()
+RETURNS TRIGGER AS $$
+DECLARE
+    v_nombre VARCHAR; -- nombre de escenario o vía
+BEGIN
+    -- Si el area del polígono no es nula o no es inválida, continuar
+    IF NEW.area IS NULL OR NOT ST_IsValid(NEW.area) THEN
+        RETURN NEW;
+    END IF;
+
+    -- No superponerse con otro escenario del recinto
+    SELECT e.nombre
+    INTO v_nombre
+    FROM escenario e
+    WHERE e.id_recinto = NEW.id_recinto
+      AND e.id_escenario <> NEW.id_escenario -- no compararse consigo mismo
+      AND ST_Intersects(e.area, NEW.area)
+    ORDER BY e.nombre
+    LIMIT 1;
+
+    -- Si la consulta anterior encontró una fila
+    IF FOUND THEN
+        RAISE EXCEPTION 'El escenario se superpone con el escenario "%"', v_nombre;
+    END IF;
+
+    -- No superponerse con una vía de evacuación.
+    SELECT v.nombre
+    INTO v_nombre
+    FROM via_evacuacion v
+    WHERE v.id_recinto = NEW.id_recinto
+      -- La vía es una línea sin ancho, por lo que con ST_Buffer se expande a su ancho real,
+      -- como crece hacía ambos lados, dividimos el tamaño a la mitad, para que crezca igual a ambos lados
+      AND ST_Intersects(ST_Buffer(v.trazado::geography, v.ancho_m / 2), NEW.area::geography)
+    ORDER BY v.nombre
+    LIMIT 1;
+
+    -- Si la consulta anterior encontró una fila
+    IF FOUND THEN
+        RAISE EXCEPTION 'El escenario bloquea la vía de evacuación "%"', v_nombre;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_validar_montaje ON escenario;
+CREATE TRIGGER trg_validar_montaje
+-- Antes de guardar o solo cuando se actualice el polígono o recinto, una vez por cada fila
+BEFORE INSERT OR UPDATE OF area, id_recinto ON escenario
+FOR EACH ROW
+EXECUTE FUNCTION fn_validar_montaje();
