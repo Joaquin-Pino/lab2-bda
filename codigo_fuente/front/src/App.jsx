@@ -24,6 +24,7 @@ import HistorialPrecios from './views/administrador/HistorialPrecios';
 import CrearPresentacion from './views/productor/CrearPresentacion';
 import EditarPresentacion from './views/productor/EditarPresentacion';
 import AuditoriaPrecios from './views/productor/AuditoriaPrecios';
+import PlanoRecinto from './views/productor/PlanoRecinto';
 
 function App() {
   return (
@@ -62,6 +63,7 @@ function App() {
             <Route path="/festivales-produccion/:idFestival/crear-presentacion" element={<CrearPresentacion />} />
             <Route path="/festivales-produccion/:idFestival/editar-presentacion/:idPresentacion" element={<EditarPresentacion />} />
             <Route path="/festivales-produccion/:idFestival/auditoria-precios/:idTipoEntrada" element={<AuditoriaPrecios />} />
+            <Route path="/plano-recinto" element={<PlanoRecinto />} />
           </Route>
         </Route>
         

@@ -26,6 +26,9 @@ function LayoutProductor() {
             <li className="nav-item">
               <NavLink to="/mis-festivales" className="nav-link">Mis Festivales</NavLink>
             </li>
+            <li className="nav-item">
+              <NavLink to="/plano-recinto" className="nav-link">Plano del recinto</NavLink>
+            </li>
           </ul>
           <span className="navbar-text text-light me-3">{usuario?.nombre_completo}</span>
           <button onClick={handleLogout} className="btn btn-outline-light btn-sm">
