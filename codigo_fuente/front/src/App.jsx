@@ -26,6 +26,7 @@ import EditarPresentacion from './views/productor/EditarPresentacion';
 import AuditoriaPrecios from './views/productor/AuditoriaPrecios';
 import PlanoRecinto from './views/productor/PlanoRecinto';
 import Evacuacion from './views/productor/Evacuacion';
+import Escenarios from './views/productor/Escenarios';
 
 function App() {
   return (
@@ -66,6 +67,7 @@ function App() {
             <Route path="/festivales-produccion/:idFestival/auditoria-precios/:idTipoEntrada" element={<AuditoriaPrecios />} />
             <Route path="/plano-recinto" element={<PlanoRecinto />} />
             <Route path="/evacuacion" element={<Evacuacion />} />
+            <Route path="/escenarios" element={<Escenarios />} />
           </Route>
         </Route>
         

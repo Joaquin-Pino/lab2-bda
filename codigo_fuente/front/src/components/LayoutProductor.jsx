@@ -30,6 +30,9 @@ function LayoutProductor() {
               <NavLink to="/plano-recinto" className="nav-link">Plano del recinto</NavLink>
             </li>
             <li className="nav-item">
+              <NavLink to="/escenarios" className="nav-link">Escenarios</NavLink>
+            </li>
+            <li className="nav-item">
               <NavLink to="/evacuacion" className="nav-link">Evacuación</NavLink>
             </li>
           </ul>
