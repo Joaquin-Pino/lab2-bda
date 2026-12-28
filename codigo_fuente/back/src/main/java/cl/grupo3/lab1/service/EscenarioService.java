@@ -8,6 +8,8 @@ import cl.grupo3.lab1.exception.ConflictException;
 import cl.grupo3.lab1.exception.NotFoundException;
 import cl.grupo3.lab1.model.Escenario;
 import cl.grupo3.lab1.repository.EscenarioRepository;
+import cl.grupo3.lab1.repository.GeoJsonHelper;
+import com.fasterxml.jackson.databind.JsonNode;
 import org.springframework.stereotype.Service;
 
 /**
@@ -19,10 +21,13 @@ public class EscenarioService {
     static final String MSG_NO_ENCONTRADO = "Escenario no encontrado";
 
     private final EscenarioRepository escenarioRepository;
+    private final GeoJsonHelper geoJsonHelper;
     private final TransactionRunner transactionRunner;
 
-    public EscenarioService(EscenarioRepository escenarioRepository, TransactionRunner transactionRunner) {
+    public EscenarioService(EscenarioRepository escenarioRepository, GeoJsonHelper geoJsonHelper,
+                            TransactionRunner transactionRunner) {
         this.escenarioRepository = escenarioRepository;
+        this.geoJsonHelper = geoJsonHelper;
         this.transactionRunner = transactionRunner;
     }
 
@@ -37,7 +42,9 @@ public class EscenarioService {
 
     public EscenarioResponse crear(EscenarioRequest request) {
         return transactionRunner.run(() -> {
-            Long id = escenarioRepository.insert(request.idRecinto(), request.nombre(), request.capacidadMaxima());
+            // Si choca con otro escenario o una vía, lo rechaza trg_validar_montaje (409)
+            Long id = escenarioRepository.insert(request.idRecinto(), request.nombre(), request.capacidadMaxima(),
+                    validarArea(request.area()));
             return obtener(id);
         });
     }
@@ -50,7 +57,8 @@ public class EscenarioService {
             if (!actual.idRecinto().equals(request.idRecinto()) && escenarioRepository.tienePresentaciones(id)) {
                 throw new ConflictException("No se puede cambiar el recinto de un escenario que tiene presentaciones");
             }
-            escenarioRepository.update(id, request.idRecinto(), request.nombre(), request.capacidadMaxima());
+            escenarioRepository.update(id, request.idRecinto(), request.nombre(), request.capacidadMaxima(),
+                    validarArea(request.area()));
             return obtener(id);
         });
     }
@@ -61,8 +69,16 @@ public class EscenarioService {
         }
     }
 
+    /** El área es opcional: null si no viene (o viene "area": null); si viene, debe ser un polígono válido. */
+    private String validarArea(JsonNode area) {
+        if (area == null || area.isNull()) {
+            return null;
+        }
+        return geoJsonHelper.validar(area, "area", GeoJsonHelper.POLYGON);
+    }
+
     private static EscenarioResponse toResponse(Escenario escenario) {
         return new EscenarioResponse(escenario.idEscenario(), escenario.idRecinto(), escenario.nombreRecinto(),
-                escenario.nombre(), escenario.capacidadMaxima());
+                escenario.nombre(), escenario.capacidadMaxima(), escenario.area());
     }
 }
