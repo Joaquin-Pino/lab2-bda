@@ -15,7 +15,8 @@ import org.springframework.stereotype.Repository;
 public class EscenarioRepository {
 
     private static final String SELECT_BASE = """
-            SELECT e.id_escenario, e.id_recinto, r.nombre AS nombre_recinto, e.nombre, e.capacidad_maxima
+            SELECT e.id_escenario, e.id_recinto, r.nombre AS nombre_recinto, e.nombre, e.capacidad_maxima,
+                   ST_AsGeoJSON(e.area) AS area
             FROM escenario e
             JOIN recinto r ON r.id_recinto = e.id_recinto
             """;
@@ -40,33 +41,44 @@ public class EscenarioRepository {
                 EscenarioRepository::mapRow).stream().findFirst();
     }
 
-    public Long insert(Long idRecinto, String nombre, Integer capacidadMaxima) {
+    /** areaGeoJson null = escenario sin ubicación. */
+    public Long insert(Long idRecinto, String nombre, Integer capacidadMaxima, String areaGeoJson) {
         String sql = """
-                INSERT INTO escenario (id_recinto, nombre, capacidad_maxima)
-                VALUES (:idRecinto, :nombre, :capacidad)
+                INSERT INTO escenario (id_recinto, nombre, capacidad_maxima, area)
+                VALUES (:idRecinto, :nombre, :capacidad, ST_GeomFromGeoJSON(CAST(:area AS text)))
                 RETURNING id_escenario
                 """;
         var params = new MapSqlParameterSource()
                 .addValue("idRecinto", idRecinto)
                 .addValue("nombre", nombre)
-                .addValue("capacidad", capacidadMaxima);
+                .addValue("capacidad", capacidadMaxima)
+                .addValue("area", areaGeoJson);
         return jdbc.queryForObject(sql, params, Long.class);
     }
 
-    /** Devuelve filas afectadas (0 = no existe). */
-    public int update(Long id, Long idRecinto, String nombre, Integer capacidadMaxima) {
+    /**
+     * Devuelve filas afectadas (0 = no existe). Con areaGeoJson null se conserva el polígono actual,
+     * salvo que cambie el recinto: en ese caso se borra, porque pertenecía al plano anterior.
+     * (Dentro de SET, id_recinto y area son los valores de antes de actualizar.)
+     */
+    public int update(Long id, Long idRecinto, String nombre, Integer capacidadMaxima, String areaGeoJson) {
         String sql = """
                 UPDATE escenario
                 SET id_recinto = :idRecinto,
                     nombre = :nombre,
-                    capacidad_maxima = :capacidad
+                    capacidad_maxima = :capacidad,
+                    area = CASE
+                             WHEN CAST(:area AS text) IS NOT NULL THEN ST_GeomFromGeoJSON(CAST(:area AS text))
+                             WHEN id_recinto = :idRecinto THEN area
+                           END
                 WHERE id_escenario = :id
                 """;
         var params = new MapSqlParameterSource()
                 .addValue("id", id)
                 .addValue("idRecinto", idRecinto)
                 .addValue("nombre", nombre)
-                .addValue("capacidad", capacidadMaxima);
+                .addValue("capacidad", capacidadMaxima)
+                .addValue("area", areaGeoJson);
         return jdbc.update(sql, params);
     }
 
@@ -82,6 +94,7 @@ public class EscenarioRepository {
 
     private static Escenario mapRow(ResultSet rs, int i) throws SQLException {
         return new Escenario(rs.getLong("id_escenario"), rs.getLong("id_recinto"), rs.getString("nombre_recinto"),
-                rs.getString("nombre"), rs.getInt("capacidad_maxima"));
+                rs.getString("nombre"), rs.getInt("capacidad_maxima"),
+                rs.getString("area"));
     }
 }
