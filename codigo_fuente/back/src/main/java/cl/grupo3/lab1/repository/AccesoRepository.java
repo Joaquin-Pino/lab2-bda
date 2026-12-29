@@ -22,6 +22,10 @@ public class AccesoRepository {
     public record TicketLeido(String nombreTipo, OffsetDateTime fechaUso) {
     }
 
+    /** Ingreso a una zona recién registrado. */
+    public record IngresoRegistrado(Long idIngreso, OffsetDateTime fecha) {
+    }
+
     private final NamedParameterJdbcTemplate jdbc;
 
     public AccesoRepository(NamedParameterJdbcTemplate jdbc) {
@@ -49,5 +53,28 @@ public class AccesoRepository {
         return jdbc.query(sql, new MapSqlParameterSource("id", idTicket),
                 (rs, i) -> new TicketLeido(rs.getString("nombre_tipo"), Fechas.leer(rs, "fecha_uso")))
                 .stream().findFirst();
+    }
+
+
+    public Optional<Long> findIdTicket(String codigo) {
+        return jdbc.queryForList("SELECT id_ticket FROM ticket WHERE codigo_unico = :codigo",
+                new MapSqlParameterSource("codigo", codigo), Long.class).stream().findFirst();
+    }
+
+    /** Si el ticket no puede entrar a la zona, el trigger lanza un error con el motivo (P0001 -> 409). */
+    public IngresoRegistrado insertIngresoZona(Long idTicket, Long idZona, Long idUsuarioLector, double lon, double lat) {
+        String sql = """
+                INSERT INTO ingreso_zona (id_ticket, id_zona, id_usuario_lector, ubicacion)
+                VALUES (:idTicket, :idZona, :idUsuarioLector, ST_SetSRID(ST_MakePoint(:lon, :lat), 4326))
+                RETURNING id_ingreso, fecha
+                """;
+        var params = new MapSqlParameterSource()
+                .addValue("idTicket", idTicket)
+                .addValue("idZona", idZona)
+                .addValue("idUsuarioLector", idUsuarioLector)
+                .addValue("lon", lon)
+                .addValue("lat", lat);
+        return jdbc.queryForObject(sql, params,
+                (rs, i) -> new IngresoRegistrado(rs.getLong("id_ingreso"), Fechas.leer(rs, "fecha")));
     }
 }

@@ -13,6 +13,8 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import cl.grupo3.lab1.dto.PermisoZonaResponse;
+import cl.grupo3.lab1.dto.PermisosZonaRequest;
 
 import java.util.List;
 
@@ -74,5 +76,24 @@ public class TipoEntradaController {
     public void eliminar(@PathVariable Long id,
                          @AuthenticationPrincipal AuthUser usuarioAutenticado) {
         tipoEntradaService.eliminar(id, usuarioAutenticado);
+    }
+
+
+    @Operation(summary = "Lista las zonas del recinto e indica cuáles abre el tipo de entrada")
+    @SoloProductorOAdmin
+    @GetMapping("/{id}/zonas")
+    public List<PermisoZonaResponse> listarZonas(@PathVariable Long id,
+                                                 @AuthenticationPrincipal AuthUser usuarioAutenticado) {
+        return tipoEntradaService.listarZonas(id, usuarioAutenticado);
+    }
+
+    @Operation(summary = "Reemplaza las zonas que abre el tipo de entrada",
+            description = "ids_zonas es la lista completa: las que no vienen dejan de estar permitidas.")
+    @SoloProductorOAdmin
+    @PutMapping("/{id}/zonas")
+    public List<PermisoZonaResponse> actualizarZonas(@PathVariable Long id,
+                                                     @Valid @RequestBody PermisosZonaRequest request,
+                                                     @AuthenticationPrincipal AuthUser usuarioAutenticado) {
+        return tipoEntradaService.actualizarZonas(id, request, usuarioAutenticado);
     }
 }
