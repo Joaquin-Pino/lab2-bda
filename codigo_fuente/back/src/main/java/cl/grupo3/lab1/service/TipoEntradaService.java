@@ -11,6 +11,12 @@ import cl.grupo3.lab1.repository.FestivalRepository;
 import cl.grupo3.lab1.repository.TipoEntradaRepository;
 import cl.grupo3.lab1.security.AuthUser;
 import org.springframework.stereotype.Service;
+import cl.grupo3.lab1.dto.PermisoZonaResponse;
+import cl.grupo3.lab1.dto.PermisosZonaRequest;
+import cl.grupo3.lab1.exception.BadRequestException;
+import cl.grupo3.lab1.repository.PermisoZonaRepository;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import java.util.List;
 
@@ -25,12 +31,14 @@ public class TipoEntradaService {
 
     private final TipoEntradaRepository tipoEntradaRepository;
     private final FestivalRepository festivalRepository;
+    private final PermisoZonaRepository permisoZonaRepository;
     private final TransactionRunner transactionRunner;
 
     public TipoEntradaService(TipoEntradaRepository tipoEntradaRepository, FestivalRepository festivalRepository,
-                              TransactionRunner transactionRunner) {
+                              PermisoZonaRepository permisoZonaRepository, TransactionRunner transactionRunner) {
         this.tipoEntradaRepository = tipoEntradaRepository;
         this.festivalRepository = festivalRepository;
+        this.permisoZonaRepository = permisoZonaRepository;
         this.transactionRunner = transactionRunner;
     }
 
@@ -94,6 +102,33 @@ public class TipoEntradaService {
         });
     }
 
+        public List<PermisoZonaResponse> listarZonas(Long id, AuthUser usuario) {
+        exigirPropio(id, usuario);
+        return permisoZonaRepository.findByTipoEntrada(id);
+    }
+
+    /** Reemplaza todos los permisos. Solo acepta zonas del recinto donde se hace el festival. */
+    public List<PermisoZonaResponse> actualizarZonas(Long id, PermisosZonaRequest request, AuthUser usuario) {
+        return transactionRunner.run(() -> {
+            exigirPropio(id, usuario);
+            Set<Long> zonasDelRecinto = permisoZonaRepository.findByTipoEntrada(id).stream()
+                    .map(PermisoZonaResponse::idZona).collect(Collectors.toSet());
+            if (!zonasDelRecinto.containsAll(request.idsZonas())) {
+                throw new BadRequestException("ids_zonas: hay zonas que no son del recinto del festival");
+            }
+            permisoZonaRepository.deleteByTipoEntrada(id);
+            request.idsZonas().forEach(idZona -> permisoZonaRepository.insert(id, idZona));
+            return permisoZonaRepository.findByTipoEntrada(id);
+        });
+    }
+
+    /** 404 si el tipo de entrada no existe o es de un festival ajeno. */
+    private void exigirPropio(Long id, AuthUser usuario) {
+        TipoEntrada tipoEntrada = tipoEntradaRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException(MSG_NO_ENCONTRADO));
+        buscarFestivalPropio(tipoEntrada.idFestival(), usuario);
+    }
+    
     private Festival buscarFestivalPropio(Long idFestival, AuthUser usuario) {
         return festivalRepository.findById(idFestival)
                 .filter(f -> usuario.puedeOperarSobre(f.idUsuarioProductor()))
