@@ -4,6 +4,7 @@ import { mensajeError } from '../../http-common.js';
 import tiposEntradaService from '../../services/tiposEntrada.service.js';
 import festivalService from '../../services/festival.service.js';
 import formato from '../../utils/formato.js';
+import { infoCapa } from '../../utils/capasPlano.js';
 
 function EditarEntrada() {
   const { idFestival, idTipoEntrada } = useParams();
@@ -14,6 +15,7 @@ function EditarEntrada() {
   const [precioActual, setPrecioActual] = useState('');
   const [aforoTotal, setAforoTotal] = useState('');
   const [fecha, setFecha] = useState('');
+  const [zonas, setZonas] = useState(null); // zonas del recinto con su permiso; null = no se cargaron
   
   // Estado para manejar errores y fechas disponibles del festival
   const [errorMensaje, setErrorMensaje] = useState('');
@@ -33,13 +35,21 @@ function EditarEntrada() {
 
     // Llamada al servicio para editar el tipo de entrada
     tiposEntradaService.editarTipoEntrada(idTipoEntrada, entradaData)
-      .then(response => {
+      .then(response => zonas?.length
+        ? tiposEntradaService.editarZonas(idTipoEntrada, zonas.filter(z => z.permitida).map(z => z.id_zona))
+        : null)
+      .then(() => {
         alert("Entrada editada exitosamente.");
         navigate(`/festivales-produccion/${idFestival}`); // Redirigimos al usuario a la lista de festivales
       })
       .catch(error => {
         setErrorMensaje(mensajeError(error, "Error al editar la entrada."));
       });
+  };
+
+  // Marca o desmarca una zona (se guarda al enviar el formulario)
+  const alternarZona = (idZona) => {
+    setZonas(actuales => actuales.map(z => z.id_zona === idZona ? { ...z, permitida: !z.permitida } : z));
   };
 
   // Cargar los datos actuales de la Entrada y las fechas que permite el festival, mostrar un error si la fecha no es válida
@@ -56,6 +66,12 @@ function EditarEntrada() {
         setErrorMensaje(mensajeError(error, "Error al cargar los datos de la entrada."));
       });
 
+    tiposEntradaService.listarZonas(idTipoEntrada)
+      .then(response => setZonas(response.data))
+      .catch(error => {
+        setErrorMensaje(mensajeError(error, "No se pudieron cargar las zonas del recinto."));
+      });
+
     festivalService.obtener(idFestival)
       .then(response => {
         const festival = response.data;
@@ -70,10 +86,10 @@ function EditarEntrada() {
       .catch(error => {
         setErrorMensaje(mensajeError(error, "No se pudo cargar las fechas del festival."));
       });
-  }, [idFestival]);
+  }, [idFestival, idTipoEntrada]);
 
   return (
-    <div className="container d-flex justify-content-center align-items-center vh-100">
+    <div className="container d-flex justify-content-center align-items-center min-vh-100 py-4">
       <div className="card shadow p-4" style={{ maxWidth: '400px', width: '100%' }}>
         <h2 className="text-center mb-4">Editar Entrada</h2>
         
@@ -138,6 +154,33 @@ function EditarEntrada() {
               ))}
             </select>
           </div>
+          {/* zonas del recinto que abre esta entrada */}
+          {zonas && (
+            <fieldset className="mb-3">
+              <legend className="form-label fs-6">Zonas que abre</legend>
+              {zonas.length === 0 && (
+                <p className="text-muted small mb-0">El recinto de este festival no tiene zonas en su plano.</p>
+              )}
+              {zonas.map(z => (
+                <div key={z.id_zona} className="form-check">
+                  <input
+                    type="checkbox"
+                    className="form-check-input"
+                    id={`zona-${z.id_zona}`}
+                    checked={z.permitida}
+                    onChange={() => alternarZona(z.id_zona)}
+                  />
+                  <label className="form-check-label" htmlFor={`zona-${z.id_zona}`}>
+                    {z.nombre}{' '}
+                    <span className="badge" style={{ backgroundColor: infoCapa(z).color }}>{infoCapa(z).nombre}</span>
+                  </label>
+                </div>
+              ))}
+              {zonas.length > 0 && !zonas.some(z => z.permitida) && (
+                <p className="text-danger small mb-0">Sin zonas marcadas, esta entrada no permite ingresar a ninguna.</p>
+              )}
+            </fieldset>
+          )}
           <button type="submit" className="btn btn-primary w-100 mb-3">Editar Entrada</button>
         </form>
       </div>

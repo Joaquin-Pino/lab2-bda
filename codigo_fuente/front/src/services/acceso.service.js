@@ -5,4 +5,8 @@ import http from "../http-common";
 const validar = (codigoUnico, idFestival) =>
   http.post("/acceso/validar", { codigo_unico: codigoUnico, id_festival: idFestival });
 
-export default { validar };
+// Registra el ingreso de un ticket a una zona del recinto (solo ADMIN). punto es [lon, lat].
+// Si se rechaza responde 409 (o 404 si el código no existe) con el motivo en { error }
+const ingresarZona = (codigo, idZona, [lon, lat]) =>
+  http.post("/accesos/zona", { codigo, id_zona: idZona, lat, lon });
+export default { validar, ingresarZona};

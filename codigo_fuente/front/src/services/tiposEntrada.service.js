@@ -15,4 +15,10 @@ const eliminarTipoEntrada = (idTipoEntrada) => http.delete(`/tipos-entrada/${idT
 // Historial de cambios de precio de un tipo de entrada
 const listarAuditoriaPrecios = (idTipoEntrada) => http.get(`/tipos-entrada/${idTipoEntrada}/auditoria-precios`);
 
-export default { obtenerTipoEntrada, crearTipoEntrada, editarTipoEntrada, eliminarTipoEntrada, listarAuditoriaPrecios };
+// Zonas del recinto, cada una con permitida = true si el tipo de entrada la abre
+const listarZonas = (idTipoEntrada) => http.get(`/tipos-entrada/${idTipoEntrada}/zonas`);
+
+// Reemplaza todas las zonas que abre el tipo de entrada
+const editarZonas = (idTipoEntrada, idsZonas) => http.put(`/tipos-entrada/${idTipoEntrada}/zonas`, { ids_zonas: idsZonas });
+
+export default { obtenerTipoEntrada, crearTipoEntrada, editarTipoEntrada, eliminarTipoEntrada, listarAuditoriaPrecios, listarZonas, editarZonas };
