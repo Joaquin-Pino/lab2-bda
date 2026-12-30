@@ -5,6 +5,7 @@ import compraService from '../../services/compra.service.js';
 import { mensajeError } from '../../http-common.js';
 import { formatearFecha, formatearPrecio } from '../../utils/formato.js';
 import LineupDia from './LineupDia.jsx';
+import CercanosRecinto from '../../components/CercanosRecinto.jsx';
 
 const MAX_POR_COMPRA = 10; // límite del backend (CompraRequest)
 
@@ -170,6 +171,9 @@ function FestivalDetalle() {
           </table>
         </>
       )}
+
+      <h4 className="mt-4 mb-3">Mapa del recinto</h4>
+      <CercanosRecinto idRecinto={festival.id_recinto} />
 
       <LineupDia festival={festival} />
     </>
