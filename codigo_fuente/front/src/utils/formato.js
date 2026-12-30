@@ -12,10 +12,17 @@ export const formatearFechaHora = (fechaHora) =>
 // 35000 -> "$35.000"
 export const formatearPrecio = (monto) =>
   Number(monto).toLocaleString('es-CL', { style: 'currency', currency: 'CLP' });
-  
+
+// 318 -> "318 m", 1250 -> "1,3 km"
+export const formatearDistancia = (metros) =>
+  metros < 1000
+    ? `${Math.round(metros)} m`
+    : `${(metros / 1000).toLocaleString('es-CL', { maximumFractionDigits: 1 })} km`;
+
 export default {
   formatearFecha,
   formatearHora,
   formatearFechaHora,
-  formatearPrecio
-};  
+  formatearPrecio,
+  formatearDistancia
+};
