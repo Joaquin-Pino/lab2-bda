@@ -7,6 +7,7 @@ const CENTRO_SANTIAGO = [-33.4642, -70.6606];
 
 // Orden de dibujo: los números mayores quedan encima. Todos bajo 400, donde Leaflet dibuja lo editable
 const NIVEL_CAPA = { recinto: 310, zona: 320, via: 330, escenario: 340, punto: 350 };
+const PANE_TOOLTIP = 'mapa-tooltips';
 
 // Encuadra el mapa cuando cambia la extensión del plano (no en cada edición)
 function AjustarVista({ plano }) {
@@ -38,7 +39,15 @@ function ClicMapa({ onClic }) {
  * - onClicMapa: ([lon, lat]) => {} al hacer clic en cualquier punto (ej. simular el GPS).
  * - children: otros componentes de react-leaflet, como <DibujarPoligono />.
  */
-function MapaRecinto({ plano, estilo = estiloCapa, onSeleccionar, onClicMapa, alto = 520, children }) {
+function MapaRecinto({
+  plano,
+  estilo = estiloCapa,
+  onSeleccionar,
+  onClicMapa,
+  renderTooltip,
+  alto = 520,
+  children
+}) {
   const features = plano?.features ?? [];
 
   return (
@@ -51,12 +60,13 @@ function MapaRecinto({ plano, estilo = estiloCapa, onSeleccionar, onClicMapa, al
       {plano && <AjustarVista plano={plano} />}
       {onClicMapa && <ClicMapa onClic={onClicMapa} />}
 
+      <Pane name={PANE_TOOLTIP} style={{ zIndex: 750, pointerEvents: 'none' }} />
       {Object.entries(NIVEL_CAPA).map(([capa, zIndex]) => (
         <Pane key={capa} name={`capa-${capa}`} style={{ zIndex }}>
           {features.filter(f => f.properties.capa === capa).map(feature => (
             // <GeoJSON> no redibuja si cambia su geometría: por eso va dentro de la key
             <GeoJSON
-              key={`${feature.properties.id}-${JSON.stringify(feature.geometry)}`}
+              key={`${feature.properties.id}-${JSON.stringify(feature.geometry)}-${JSON.stringify(feature.properties)}`}
               data={feature}
               style={estilo}
               // snapIgnore: al dibujar, los vértices se ajustan a bordes de zonas y escenarios, no a los puntos
@@ -64,10 +74,14 @@ function MapaRecinto({ plano, estilo = estiloCapa, onSeleccionar, onClicMapa, al
               eventHandlers={{ click: () => onSeleccionar?.(feature) }}
             >
               {capa !== 'recinto' && (
-                <Tooltip sticky>
-                  <strong>{feature.properties.nombre}</strong><br />
-                  {infoCapa(feature.properties).nombre}
-                  {feature.properties.capacidad && ` · ${feature.properties.capacidad.toLocaleString('es-CL')} personas`}
+                <Tooltip pane={PANE_TOOLTIP} sticky>
+                  {renderTooltip ? renderTooltip(feature) : (
+                    <>
+                      <strong>{feature.properties.nombre}</strong><br />
+                      {infoCapa(feature.properties).nombre}
+                      {feature.properties.capacidad && ` · ${feature.properties.capacidad.toLocaleString('es-CL')} personas`}
+                    </>
+                  )}
                 </Tooltip>
               )}
             </GeoJSON>
